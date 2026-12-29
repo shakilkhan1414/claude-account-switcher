@@ -1,0 +1,55 @@
+{
+  "name": "claude-account-switcher",
+  "displayName": "Account Switcher for Claude Code",
+  "description": "Save multiple Claude Code logins and switch between them from the status bar.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeAccounts.switch",
+        "title": "Switch Account",
+        "category": "Claude Accounts",
+        "icon": "$(account)"
+      },
+      {
+        "command": "claudeAccounts.saveCurrent",
+        "title": "Save Current Login",
+        "category": "Claude Accounts"
+      },
+      {
+        "command": "claudeAccounts.rename",
+        "title": "Rename Saved Account",
+        "category": "Claude Accounts"
+      },
+      {
+        "command": "claudeAccounts.remove",
+        "title": "Remove Saved Account",
+        "category": "Claude Accounts"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node test/claudeFiles.test.js",
+    "package": "npm run compile && vsce package --allow-missing-repository --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}
